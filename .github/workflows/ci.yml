@@ -22,12 +22,9 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest]
         go: ["1.22", "1.23", "stable"]
-        # macOS runners are scarce and were being cancelled while queued,
-        # which turned main red with no test failure. One macOS job on the
-        # current toolchain still covers the darwin code paths.
-        include:
-          - os: macos-latest
-            go: stable
+        # No macOS job: hosted macOS runners were never acquired, which
+        # turned main red with no test failure. The darwin binaries are still
+        # cross-compiled by the cross-build job and the release workflow.
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
