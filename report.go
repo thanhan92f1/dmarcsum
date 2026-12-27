@@ -187,7 +187,7 @@ func parseBytes(data []byte) (*Report, error) {
 	if err := dec.Decode(&raw); err != nil {
 		var se xml.UnmarshalError
 		if errors.As(err, &se) && strings.Contains(string(se), "expected element type <feedback>") {
-			return nil, fmt.Errorf("%w: %s", ErrNotReport, se)
+			return nil, fmt.Errorf("%w: %w", ErrNotReport, se)
 		}
 		return nil, fmt.Errorf("decoding report XML: %w", err)
 	}
