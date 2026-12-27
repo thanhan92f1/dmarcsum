@@ -1,0 +1,15 @@
+# Binaries
+/dmarcsum
+/dmarcsum.exe
+/dist/
+*.test
+*.out
+
+# Fuzzing cache written by go test -fuzz
+testdata/fuzz/**/corpus-cache/
+
+# Editors
+.idea/
+.vscode/
+*.swp
+.DS_Store
