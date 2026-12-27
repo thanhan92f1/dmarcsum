@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<feedback>
+  <report_metadata>
+    <org_name>Mail Receiver Example</org_name>
+    <email>noreply-dmarc@example.net</email>
+    <report_id>rpt-0002</report_id>
+    <date_range>
+      <begin> 1765324800 </begin>
+      <end>1765411199</end>
+    </date_range>
+  </report_metadata>
+  <policy_published>
+    <domain>example.net</domain>
+    <adkim>r</adkim>
+    <aspf>r</aspf>
+    <p>reject</p>
+  </policy_published>
+  <record>
+    <row>
+      <source_ip>203.0.113.99</source_ip>
+      <count>
+        7
+      </count>
+      <policy_evaluated>
+        <disposition>REJECT</disposition>
+        <dkim>fail</dkim>
+        <spf>fail</spf>
+      </policy_evaluated>
+    </row>
+    <identifiers>
+      <header_from>example.net</header_from>
+    </identifiers>
+    <auth_results>
+      <spf>
+        <domain>example.net</domain>
+        <result>fail</result>
+      </spf>
+    </auth_results>
+  </record>
+</feedback>
