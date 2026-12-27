@@ -29,13 +29,11 @@ jobs:
       - name: go vet
         run: go vet ./...
       - name: go test -race
-        if: ${{ !(matrix.os == 'macos-latest' && matrix.go == '1.22') }}
+        env:
+          # Go 1.22's internal linker omits LC_UUID, which current macOS
+          # requires ("dyld: missing LC_UUID load command"); link externally.
+          GOFLAGS: ${{ (matrix.os == 'macos-latest' && matrix.go == '1.22') && '-ldflags=-linkmode=external' || '' }}
         run: go test -race -count=1 ./...
-      # Go 1.22 race-enabled test binaries are rejected by current macOS
-      # (dyld: missing LC_UUID load command), so run without -race there.
-      - name: go test (no -race)
-        if: ${{ matrix.os == 'macos-latest' && matrix.go == '1.22' }}
-        run: go test -count=1 ./...
 
   fuzz:
     name: fuzz (30s per target)
